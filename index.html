@@ -50,7 +50,7 @@
         </div>
       </div>
     </section>
-    
+
     <!-- ===== Message area (global inline messages) ===== -->
     <div id="message-area" class="message-area" role="status" aria-live="polite"></div>
 
@@ -81,33 +81,6 @@
       </form>
     </section>
 
-    <!-- ===== Category manager ===== -->
-    <section id="category-manager" class="card category-manager" aria-labelledby="category-manager-heading">
-      <h2 id="category-manager-heading">Manage Categories</h2>
-      <form id="category-form" class="category-form" novalidate="novalidate">
-        <div class="form-field">
-          <label for="new-category-name">New Category</label>
-          <input type="text" id="new-category-name" name="new-category-name" autocomplete="off" placeholder="e.g. Coffee" />
-          <p class="field-error" id="new-category-error" role="alert" hidden="hidden"></p>
-        </div>
-        <button type="submit" class="btn btn--secondary" id="add-category">Add Category</button>
-      </form>
-      <ul id="category-list" class="category-list">
-        <!-- Populated by js/app.js: builtin + custom categories with delete controls -->
-      </ul>
-    </section>
-
-    <!-- ===== Transaction list ===== -->
-    <section id="transaction-list-section" class="card transaction-list-section" aria-labelledby="transaction-list-heading">
-      <h2 id="transaction-list-heading">Transactions</h2>
-      <ul id="transaction-list" class="transaction-list" aria-live="polite">
-        <!-- Populated by js/app.js: newest first, with delete buttons -->
-      </ul>
-      <p id="transaction-list-empty" class="empty-state" hidden="hidden">
-        No transactions yet. Add your first expense above.
-      </p>
-    </section>
-
     <!-- ===== Chart section ===== -->
     <section id="chart-section" class="card chart-section" aria-labelledby="chart-heading">
       <h2 id="chart-heading">Spending by Category</h2>
@@ -128,6 +101,22 @@
       </div>
     </section>
 
+    <!-- ===== Category manager ===== -->
+    <section id="category-manager" class="card category-manager" aria-labelledby="category-manager-heading">
+      <h2 id="category-manager-heading">Manage Categories</h2>
+      <form id="category-form" class="category-form" novalidate="novalidate">
+        <div class="form-field">
+          <label for="new-category-name">New Category</label>
+          <input type="text" id="new-category-name" name="new-category-name" autocomplete="off" placeholder="e.g. Coffee" />
+          <p class="field-error" id="new-category-error" role="alert" hidden="hidden"></p>
+        </div>
+        <button type="submit" class="btn btn--secondary" id="add-category">Add Category</button>
+      </form>
+      <ul id="category-list" class="category-list">
+        <!-- Populated by js/app.js: builtin + custom categories with delete controls -->
+      </ul>
+    </section>
+
     <!-- ===== Monthly summary ===== -->
     <section id="monthly-summary" class="card monthly-summary" aria-labelledby="monthly-heading">
       <h2 id="monthly-heading">Monthly Summary</h2>
@@ -142,6 +131,17 @@
       </ul>
       <p id="monthly-empty" class="empty-state" hidden="hidden">
         No transactions for this month.
+      </p>
+    </section>
+
+    <!-- ===== Transaction list ===== -->
+    <section id="transaction-list-section" class="card transaction-list-section" aria-labelledby="transaction-list-heading">
+      <h2 id="transaction-list-heading">Transactions</h2>
+      <ul id="transaction-list" class="transaction-list" aria-live="polite">
+        <!-- Populated by js/app.js: newest first, with delete buttons -->
+      </ul>
+      <p id="transaction-list-empty" class="empty-state" hidden="hidden">
+        No transactions yet. Add your first expense above.
       </p>
     </section>
 

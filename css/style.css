@@ -181,9 +181,10 @@ select:focus-visible,
   color: var(--nb-ink-muted);
 }
 
-/* Comfortable two-column arrangement on wide screens:
-   forms/management column + overview column. Re-flowed from
-   the single-column mobile default. */
+/* Grid layout: 2 equal columns on wide screens.
+   Left col  → Form + Categories
+   Right col → Chart + Monthly Summary (stacked)
+   Full width → Balance (top) + Transactions (bottom)        */
 @media (min-width: 56rem) {
   .app-main {
     display: grid;
@@ -192,16 +193,18 @@ select:focus-visible,
     align-items: start;
   }
 
-  .app-main > .message-area {
-    grid-column: 1 / -1;
-  }
+  /* Full-width rows */
+  .app-main > .message-area { grid-column: 1 / -1; }
+  #balance-summary           { grid-column: 1 / -1; }
+  #transaction-list-section  { grid-column: 1 / -1; }
 
-  #balance-summary { grid-column: 1 / -1; }
+  /* Left column */
   #expense-form-section { grid-column: 1; }
-  #transaction-list-section { grid-column: 1; }
-  #category-manager { grid-column: 1; }
-  #chart-section { grid-column: 2; grid-row: 2; }
-  #monthly-summary { grid-column: 2; }
+  #category-manager     { grid-column: 1; }
+
+  /* Right column */
+  #chart-section    { grid-column: 2; }
+  #monthly-summary  { grid-column: 2; }
 }
 
 /* ---------- Cards / regions ---------- */
@@ -445,6 +448,12 @@ select {
   flex-direction: column;
   gap: var(--sp-2);
   padding-right: var(--sp-1);
+}
+
+@media (min-width: 56rem) {
+  .transaction-list {
+    max-height: 28rem; /* more room when full-width */
+  }
 }
 
 .transaction-item {
