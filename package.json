@@ -1,0 +1,23 @@
+{
+  "name": "codingcamp-8decembe26-muhamadfazriannafi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Expense & Budget Visualizer - static client-side app (dev tooling only; the app itself is plain HTML/CSS/JS).",
+  "scripts": {
+    "test:store": "node store-smoke-check.js",
+    "test:checkpoint": "node checkpoint-verify.js",
+    "test": "npm run test:store && npm run test:checkpoint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muhamadfazriannafi-svg/CodingCamp-8Decembe26-MuhamadFazriAnnafi.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/muhamadfazriannafi-svg/CodingCamp-8Decembe26-MuhamadFazriAnnafi/issues"
+  },
+  "homepage": "https://github.com/muhamadfazriannafi-svg/CodingCamp-8Decembe26-MuhamadFazriAnnafi#readme",
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

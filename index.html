@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <meta name="description" content="A mobile-friendly expense tracker and budget visualizer. All data stays in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Header: title, theme toggle, edit budget ===== -->
+  <header class="app-header">
+    <div class="app-header__title">
+      <h1>Expense &amp; Budget Visualizer</h1>
+    </div>
+    <div class="app-header__actions">
+      <button id="theme-toggle" class="btn btn--ghost" type="button" aria-pressed="false" aria-label="Toggle dark/light theme" title="Switch to dark mode">
+        <span id="theme-toggle-label">Dark mode</span>
+      </button>
+      <button id="edit-budget" class="btn btn--ghost" type="button">
+        Edit Budget
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ===== Balance summary ===== -->
+    <section id="balance-summary" class="card balance-summary" aria-labelledby="balance-heading">
+      <h2 id="balance-heading" class="visually-hidden">Balance summary</h2>
+      <p class="balance-summary__label">Total Balance</p>
+      <p id="balance-amount" class="balance-summary__amount">Rp 0</p>
+      <p id="balance-over-warning" class="balance-summary__warning" hidden="hidden">
+        Budget exceeded!
+      </p>
+      <div class="balance-summary__details">
+        <div class="balance-summary__detail">
+          <span class="balance-summary__detail-label">Total Spent</span>
+          <span id="total-spent">Rp 0</span>
+        </div>
+        <div class="balance-summary__detail">
+          <span class="balance-summary__detail-label">Remaining</span>
+          <span id="remaining-budget">Rp 0</span>
+        </div>
+      </div>
+    </section>
+    
+    <!-- ===== Message area (global inline messages) ===== -->
+    <div id="message-area" class="message-area" role="status" aria-live="polite"></div>
+
+    
+
+    <!-- ===== Expense input form ===== -->
+    <section id="expense-form-section" class="card expense-form-section" aria-labelledby="expense-form-heading">
+      <h2 id="expense-form-heading">Add Expense</h2>
+      <form id="expense-form" class="expense-form" novalidate="novalidate">
+        <div class="form-field">
+          <label for="expense-name">Item Name</label>
+          <input type="text" id="expense-name" name="expense-name" autocomplete="off" placeholder="e.g. Nasi goreng" />
+          <p class="field-error" id="expense-name-error" role="alert" hidden="hidden"></p>
+        </div>
+        <div class="form-field">
+          <label for="expense-amount">Amount (IDR)</label>
+          <input type="number" id="expense-amount" name="expense-amount" min="1" step="1" placeholder="e.g. 25000" inputmode="numeric" />
+          <p class="field-error" id="expense-amount-error" role="alert" hidden="hidden"></p>
+        </div>
+        <div class="form-field">
+          <label for="expense-category">Category</label>
+          <select id="expense-category" name="expense-category">
+            <!-- Populated by js/app.js: defaults + custom categories -->
+          </select>
+          <p class="field-error" id="expense-category-error" role="alert" hidden="hidden"></p>
+        </div>
+        <button type="submit" class="btn btn--primary" id="expense-submit">Add Expense</button>
+      </form>
+    </section>
+
+    <!-- ===== Category manager ===== -->
+    <section id="category-manager" class="card category-manager" aria-labelledby="category-manager-heading">
+      <h2 id="category-manager-heading">Manage Categories</h2>
+      <form id="category-form" class="category-form" novalidate="novalidate">
+        <div class="form-field">
+          <label for="new-category-name">New Category</label>
+          <input type="text" id="new-category-name" name="new-category-name" autocomplete="off" placeholder="e.g. Coffee" />
+          <p class="field-error" id="new-category-error" role="alert" hidden="hidden"></p>
+        </div>
+        <button type="submit" class="btn btn--secondary" id="add-category">Add Category</button>
+      </form>
+      <ul id="category-list" class="category-list">
+        <!-- Populated by js/app.js: builtin + custom categories with delete controls -->
+      </ul>
+    </section>
+
+    <!-- ===== Transaction list ===== -->
+    <section id="transaction-list-section" class="card transaction-list-section" aria-labelledby="transaction-list-heading">
+      <h2 id="transaction-list-heading">Transactions</h2>
+      <ul id="transaction-list" class="transaction-list" aria-live="polite">
+        <!-- Populated by js/app.js: newest first, with delete buttons -->
+      </ul>
+      <p id="transaction-list-empty" class="empty-state" hidden="hidden">
+        No transactions yet. Add your first expense above.
+      </p>
+    </section>
+
+    <!-- ===== Chart section ===== -->
+    <section id="chart-section" class="card chart-section" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Spending by Category</h2>
+      <div class="chart-wrapper">
+        <canvas id="chart-canvas" role="img" aria-label="Pie chart of spending distribution by category"></canvas>
+        <p id="chart-empty" class="empty-state" hidden="hidden">
+          No data to chart yet. Add an expense to see the distribution.
+        </p>
+        <table id="chart-fallback-table" class="chart-fallback" hidden="hidden">
+          <caption>Category totals (chart unavailable)</caption>
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            <!-- Populated by js/app.js when Chart.js CDN is unavailable -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Monthly summary ===== -->
+    <section id="monthly-summary" class="card monthly-summary" aria-labelledby="monthly-heading">
+      <h2 id="monthly-heading">Monthly Summary</h2>
+      <div class="monthly-summary__nav">
+        <button id="prev-month" class="btn btn--ghost" type="button" aria-label="Previous month">&#8592; Prev</button>
+        <span id="current-month-label" class="monthly-summary__label">Loading&#8230;</span>
+        <button id="next-month" class="btn btn--ghost" type="button" aria-label="Next month">Next &#8594;</button>
+      </div>
+      <p id="monthly-total" class="monthly-summary__total"></p>
+      <ul id="monthly-per-category" class="monthly-summary__list">
+        <!-- Populated by js/app.js -->
+      </ul>
+      <p id="monthly-empty" class="empty-state" hidden="hidden">
+        No transactions for this month.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ===== Onboarding / budget modal ===== -->
+  <div id="onboarding-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-heading" hidden="hidden">
+    <div class="modal__content">
+      <h2 id="onboarding-heading">Set Your Starting Budget</h2>
+      <p id="onboarding-text">Enter the amount of money you have available for this period (IDR).</p>
+      <form id="budget-form" class="budget-form" novalidate="novalidate">
+        <div class="form-field">
+          <label for="budget-amount">Budget Amount (IDR)</label>
+          <input type="number" id="budget-amount" name="budget-amount" min="1" step="1" placeholder="e.g. 1000000" inputmode="numeric" />
+          <p class="field-error" id="budget-amount-error" role="alert" hidden="hidden"></p>
+        </div>
+        <button type="submit" class="btn btn--primary" id="budget-submit">Save Budget</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>All data is stored locally in your browser. No data leaves your device.</p>
+  </footer>
+
+  <!-- Chart.js v4 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="js/app.js" defer="defer"></script>
+</body>
+</html>

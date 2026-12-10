@@ -1,0 +1,723 @@
+/* ============================================================
+   Expense & Budget Visualizer - stylesheet
+   Visual language: NEO-BRUTALISM (design.md)
+   - Flat saturated accents, no gradients, no soft shadows
+   - Thick black borders, 4px 4px 0 #000 hard offset shadows
+   - Mobile-first single column; comfortable grid at width
+   - Theme via <html data-theme="dark"> custom properties
+   ============================================================ */
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  /* surfaces */
+  --nb-bg: #f5f0e8;
+  --nb-surface: #ffffff;
+  --nb-ink: #111111;
+  --nb-ink-muted: #4a4a4a;
+
+  /* saturated flat accents (no gradients) */
+  --nb-yellow: #ffd93d;
+  --nb-cyan: #4dd8e6;
+  --nb-pink: #ff6ec7;
+  --nb-lime: #b8f23c;
+
+  /* structural tokens */
+  --nb-border-w: 3px;
+  --nb-border-w-thin: 2px;
+  --nb-radius: 2px;
+  --nb-shadow: 4px 4px 0 #000;
+  --nb-shadow-hover: 6px 6px 0 #000;
+  --nb-shadow-pressed: 0 0 0 #000;
+
+  /* semantic accents */
+  --nb-danger: #ff6ec7;   /* flat pink stands in for error/over-budget */
+  --nb-success: #b8f23c;  /* flat lime */
+  --nb-info: #4dd8e6;     /* flat cyan */
+
+  /* typography */
+  --font-display: "Archivo Black", "Arial Black", "Segoe UI Black",
+    system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+
+  /* spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+
+  --page-gutter: 12px;
+  --content-max: 64rem;
+}
+
+[data-theme="dark"] {
+  --nb-bg: #141414;
+  --nb-surface: #1f1f1f;
+  --nb-ink: #f5f5f5;
+  --nb-ink-muted: #b8b8b8;
+  --nb-shadow: 4px 4px 0 #000;
+  --nb-shadow-hover: 6px 6px 0 #000;
+  /* accents stay the same saturated flats: all four are
+     light-value, so black text on accent chips remains readable */
+}
+
+/* ---------- Reset / base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--nb-ink);
+  background: var(--nb-bg);
+}
+
+img,
+canvas {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Archivo Black is already heavy */
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0 0 var(--sp-4);
+  overflow-wrap: anywhere;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; }
+
+p { margin: 0 0 var(--sp-3); }
+p:last-child { margin-bottom: 0; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+::selection {
+  background: var(--nb-yellow);
+  color: #000;
+}
+
+/* Global focus visibility (Req 11.4, mandatory) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--nb-ink);
+  outline-offset: 2px;
+}
+
+/* Utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--sp-4) var(--page-gutter);
+}
+
+.app-header__title {
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+
+.app-header__title h1 {
+  margin: 0;
+}
+
+.app-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.app-main {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 0 var(--page-gutter) var(--sp-6);
+}
+
+.app-footer {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--sp-4) var(--page-gutter) var(--sp-6);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nb-ink-muted);
+}
+
+/* Comfortable two-column arrangement on wide screens:
+   forms/management column + overview column. Re-flowed from
+   the single-column mobile default. */
+@media (min-width: 56rem) {
+  .app-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+    align-items: start;
+  }
+
+  .app-main > .message-area {
+    grid-column: 1 / -1;
+  }
+
+  #balance-summary { grid-column: 1 / -1; }
+  #expense-form-section { grid-column: 1; }
+  #transaction-list-section { grid-column: 1; }
+  #category-manager { grid-column: 1; }
+  #chart-section { grid-column: 2; grid-row: 2; }
+  #monthly-summary { grid-column: 2; }
+}
+
+/* ---------- Cards / regions ---------- */
+
+.card {
+  background: var(--nb-surface);
+  border: var(--nb-border-w) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+  box-shadow: var(--nb-shadow);
+  padding: var(--sp-4);
+  margin-block-end: var(--sp-5);
+}
+
+@media (min-width: 56rem) {
+  .card { margin-block-end: 0; }
+  #balance-summary { margin-block-end: var(--sp-5); }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #000;
+  background: var(--nb-yellow);
+  border: var(--nb-border-w-thin) solid #000;
+  border-radius: var(--nb-radius);
+  box-shadow: var(--nb-shadow);
+  padding: var(--sp-2) var(--sp-4);
+  min-height: 44px;   /* touch target (Req 11.4) */
+  min-width: 44px;
+  cursor: pointer;
+  transition: translate 80ms ease-out, box-shadow 80ms ease-out;
+}
+
+.btn:hover {
+  translate: -2px -2px;
+  box-shadow: var(--nb-shadow-hover);
+}
+
+.btn:active {
+  translate: 4px 4px;   /* press down */
+  box-shadow: var(--nb-shadow-pressed);
+}
+
+/* Accent variants (flat saturated fills, black label) */
+.btn--primary   { background: var(--nb-yellow); }
+.btn--secondary { background: var(--nb-cyan); }
+.btn--danger    { background: var(--nb-pink); }
+.btn--ghost {
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+}
+
+/* Small inline delete buttons inside rows: keep the 44px
+   target but tighten the visual bulk. */
+.transaction-item__delete,
+.category-item__delete {
+  padding: var(--sp-1) var(--sp-3);
+  box-shadow: var(--nb-shadow-pressed);
+  font-size: 0.8rem;
+  background: var(--nb-pink);
+}
+
+/* ---------- Forms ---------- */
+
+.expense-form,
+.category-form,
+.budget-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.category-form {
+  flex-direction: column;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+}
+
+.form-field label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  font: inherit;
+  font-weight: 500;
+  color: var(--nb-ink);
+  background: var(--nb-surface);
+  border: var(--nb-border-w-thin) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.08);
+  padding: var(--sp-2) var(--sp-3);
+  min-height: 44px;
+  appearance: none;
+}
+
+select {
+  /* Flat solid triangle via SVG data URI (no gradients) */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23111111'/%3E%3C/svg%3E");
+  background-position: calc(100% - 14px) 50%;
+  background-size: 10px 6px;
+  background-repeat: no-repeat;
+  padding-right: var(--sp-6);
+}
+
+::placeholder {
+  color: var(--nb-ink-muted);
+  opacity: 1;
+}
+
+/* Inline validation messages under fields */
+.field-error {
+  margin: 0;
+  color: #000;
+  background: var(--nb-pink);
+  border: var(--nb-border-w-thin) solid #000;
+  border-radius: var(--nb-radius);
+  padding: var(--sp-1) var(--sp-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.field-error[hidden] {
+  display: none;
+}
+
+/* ---------- Balance summary ---------- */
+
+.balance-summary {
+  border-left: var(--nb-border-w) solid var(--nb-ink);
+  background: var(--nb-yellow);
+}
+
+.balance-summary__label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  margin: 0 0 var(--sp-1);
+}
+
+.balance-summary__amount {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  margin: 0 0 var(--sp-2);
+  overflow-wrap: anywhere;
+}
+
+.balance-summary__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.balance-summary__detail {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 10rem;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--nb-surface);
+  border: var(--nb-border-w-thin) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+}
+
+.balance-summary__detail-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--sp-1);
+}
+
+.balance-summary__warning {
+  margin: 0 0 var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--nb-surface);
+  border: var(--nb-border-w-thin) solid #000;
+  border-radius: var(--nb-radius);
+  color: #000;
+  font-weight: 700;
+}
+
+.balance-summary__warning::before {
+  content: "\26A0 ";
+}
+
+/* Over-budget state (Req 3.5): flat pink card, black text,
+   hard border — no gradients, no soft shadows. */
+.balance-summary.over-budget {
+  background: var(--nb-pink);
+  color: #000;
+}
+
+.balance-summary.over-budget .balance-summary__label,
+.balance-summary.over-budget .balance-summary__amount {
+  color: #000;
+}
+
+/* Unset-budget state (before onboarding): neutral surface,
+   muted placeholder figures, no over-budget styling. */
+.balance-summary.balance-summary--unset {
+  background: var(--nb-surface);
+  color: var(--nb-ink-muted);
+}
+
+.balance-summary.balance-summary--unset .balance-summary__amount,
+.balance-summary.balance-summary--unset .balance-summary__label,
+.balance-summary.balance-summary--unset .balance-summary__detail-label {
+  color: var(--nb-ink-muted);
+}
+
+.balance-summary.balance-summary--unset .balance-summary__detail {
+  border-style: dashed;
+}
+
+/* ---------- Transaction list ---------- */
+
+.transaction-list {
+  max-height: 20rem;   /* scrollable container */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding-right: var(--sp-1);
+}
+
+.transaction-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--nb-border-w-thin) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+}
+
+.transaction-item__main {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.transaction-item__name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.transaction-item__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.transaction-item__amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.transaction-item__date {
+  color: var(--nb-ink-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* ---------- Category badges (accent chips) ---------- */
+
+.cat-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: var(--nb-border-w-thin) solid #000;
+  border-radius: var(--nb-radius);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #000;
+  white-space: nowrap;
+}
+
+.cat-badge--yellow { background: var(--nb-yellow); }
+.cat-badge--cyan   { background: var(--nb-cyan); }
+.cat-badge--pink   { background: var(--nb-pink); }
+.cat-badge--lime   { background: var(--nb-lime); }
+
+/* ---------- Category manager ---------- */
+
+.category-form {
+  margin-block-end: var(--sp-4);
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--nb-border-w-thin) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+}
+
+.category-item__tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nb-ink-muted);
+}
+
+.category-item__delete {
+  margin-inline-start: auto;
+}
+
+/* Builtin (default) categories: visually distinguished so users
+   can see which ones are undeletable. */
+.category-item--builtin {
+  border-style: dashed;
+  background: var(--nb-surface);
+  background: color-mix(in srgb, var(--nb-cyan) 22%, var(--nb-surface));
+}
+
+/* ---------- Chart ---------- */
+
+.chart-wrapper {
+  position: relative;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: var(--sp-2);
+}
+
+#chart-canvas[hidden] {
+  display: none;
+}
+
+/* Offline fallback table (Chart.js CDN unavailable) */
+.chart-fallback {
+  width: 100%;
+  border-collapse: collapse;
+  border: var(--nb-border-w-thin) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+}
+
+.chart-fallback[hidden] {
+  display: none;
+}
+
+.chart-fallback caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.chart-fallback th,
+.chart-fallback td {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-3);
+  border-top: var(--nb-border-w-thin) solid var(--nb-ink);
+}
+
+.chart-fallback th[scope="col"] {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Monthly summary ---------- */
+
+.monthly-summary__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-3);
+}
+
+.monthly-summary__label {
+  font-weight: 700;
+  text-align: center;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.monthly-summary__total {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin-block: var(--sp-3);
+  overflow-wrap: anywhere;
+}
+
+.monthly-summary__list {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.monthly-summary__item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  border: var(--nb-border-w-thin) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--nb-surface);
+}
+
+.monthly-summary__amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Empty states ---------- */
+
+.empty-state {
+  color: var(--nb-ink-muted);
+  text-align: center;
+  padding: var(--sp-5) var(--sp-4);
+  border: var(--nb-border-w-thin) dashed var(--nb-ink-muted);
+  border-radius: var(--nb-radius);
+  font-weight: 600;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+/* ---------- Global message area ---------- */
+
+.message-area:not(:empty) {
+  margin-block-end: var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--nb-border-w-thin) solid #000;
+  border-radius: var(--nb-radius);
+  font-weight: 700;
+  color: #000;
+}
+
+.message--success { background: var(--nb-lime); }
+.message--error   { background: var(--nb-pink); }
+.message--info    { background: var(--nb-cyan); }
+
+/* ---------- Modal ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--page-gutter);
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 50;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__content {
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  border: var(--nb-border-w) solid var(--nb-ink);
+  border-radius: var(--nb-radius);
+  box-shadow: 8px 8px 0 #000;
+  padding: var(--sp-5) var(--sp-4);
+  width: 100%;
+  max-width: 26rem;
+}
+
+/* ---------- Reduced motion (Req 11.4) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .transaction-item__delete:hover,
+  .transaction-item__delete:active,
+  .category-item__delete:hover,
+  .category-item__delete:active {
+    translate: none;
+    transition: none;
+  }
+
+  * {
+    scroll-behavior: auto;
+  }
+}
