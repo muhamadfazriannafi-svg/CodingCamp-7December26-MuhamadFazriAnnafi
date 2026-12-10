@@ -86,8 +86,8 @@ Build the static client-side app defined in requirements.md and design.md: `inde
   - Verify add/validate/delete flows, chart updates, category rules, month navigation, theme persistence across reload in Chrome, Firefox, Edge, and Safari
   - _Requirements: 11.2, 6.2_
 
-- [ ] 14. Deploy to GitHub Pages
-  - [ ] 14.1 Configure static deployment and verify published URL
+- [x] 14. Deploy to GitHub Pages
+  - [x] 14.1 Configure static deployment and verify published URL
     - Enable GitHub Pages on the repository root; verify the published site is fully functional with client-side data (no repo code changes beyond deployment settings/documentation)
     - _Requirements: 12.1, 12.2_
 

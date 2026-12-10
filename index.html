@@ -67,7 +67,7 @@
         </div>
         <div class="form-field">
           <label for="expense-amount">Amount (IDR)</label>
-          <input type="number" id="expense-amount" name="expense-amount" min="1" step="1" placeholder="e.g. 25000" inputmode="numeric" />
+          <input type="text" id="expense-amount" name="expense-amount" placeholder="e.g. 25.000" inputmode="numeric" autocomplete="off" />
           <p class="field-error" id="expense-amount-error" role="alert" hidden="hidden"></p>
         </div>
         <div class="form-field">
@@ -155,7 +155,7 @@
       <form id="budget-form" class="budget-form" novalidate="novalidate">
         <div class="form-field">
           <label for="budget-amount">Budget Amount (IDR)</label>
-          <input type="number" id="budget-amount" name="budget-amount" min="1" step="1" placeholder="e.g. 1000000" inputmode="numeric" />
+          <input type="text" id="budget-amount" name="budget-amount" placeholder="e.g. 1.000.000" inputmode="numeric" autocomplete="off" />
           <p class="field-error" id="budget-amount-error" role="alert" hidden="hidden"></p>
         </div>
         <button type="submit" class="btn btn--primary" id="budget-submit">Save Budget</button>

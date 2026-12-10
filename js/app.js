@@ -46,6 +46,84 @@
     return d.getFullYear() + "-" + m + "-" + day;
   }
 
+  /**
+   * Parses a user-entered IDR amount into a Number.
+   * Accepts Numbers, plain digit strings ("10000"), and strings
+   * grouped with Indonesian thousand separators ("10.000",
+   * "1.000.000", "Rp 25.000"). Dots and spaces are treated as
+   * thousand separators, a comma as a decimal separator.
+   * Returns NaN when the input cannot be parsed as an amount.
+   */
+  function parseAmount(raw) {
+    if (typeof raw === "number") {
+      return raw;
+    }
+    if (typeof raw !== "string") {
+      return NaN;
+    }
+    var cleaned = raw
+      .trim()
+      .replace(/^rp\.?\s*/i, "")
+      .replace(/\s+/g, "")
+      .replace(/\./g, "")
+      .replace(",", ".");
+    if (!/^-?\d+(\.\d+)?$/.test(cleaned)) {
+      return NaN;
+    }
+    return Number(cleaned);
+  }
+
+  /**
+   * Formats raw input for an amount field with Indonesian thousand
+   * separators, e.g. "10000" -> "10.000". Keeps an optional leading
+   * minus sign so invalid negative amounts can still be rejected by
+   * validation instead of silently becoming positive.
+   */
+  function formatAmountInput(value) {
+    var raw = String(value == null ? "" : value);
+    var negative = /^\s*-/.test(raw);
+    var cleaned = raw.replace(/[^\d,]/g, "");
+    var parts = cleaned.split(",");
+    var digits = parts[0].replace(/^0+(?=\d)/, "");
+    var decimals = parts.length > 1 ? parts.slice(1).join("").slice(0, 2) : "";
+    if (!digits && !decimals) {
+      return negative ? "-" : "";
+    }
+    var grouped = (digits || "0").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    var formatted = parts.length > 1 ? grouped + "," + decimals : grouped;
+    return negative ? "-" + formatted : formatted;
+  }
+
+  /**
+   * Live-formats an amount input as the user types, so "10000"
+   * becomes "10.000". The caret stays after the same digit.
+   */
+  function attachAmountFormatter(input) {
+    if (!input) return;
+    input.addEventListener("input", function () {
+      var caret =
+        typeof input.selectionStart === "number"
+          ? input.selectionStart
+          : input.value.length;
+      var digitsBefore = (input.value.slice(0, caret).match(/\d/g) || []).length;
+      var formatted = formatAmountInput(input.value);
+      if (formatted === input.value) return;
+      input.value = formatted;
+      if (typeof input.setSelectionRange !== "function") return;
+      var pos = 0;
+      var seen = 0;
+      while (pos < formatted.length && seen < digitsBefore) {
+        if (/\d/.test(formatted.charAt(pos))) seen++;
+        pos++;
+      }
+      if (seen === digitsBefore) {
+        try {
+          input.setSelectionRange(pos, pos);
+        } catch (e) { /* input type may not support selection */ }
+      }
+    });
+  }
+
   function defaultTheme() {
     try {
       if (global.matchMedia &&
@@ -320,21 +398,17 @@
     }
 
     var rawAmount = candidate.amount;
-    var amount = typeof rawAmount === "string" ? rawAmount.trim() : rawAmount;
-    if (amount === "" || amount === null || amount === undefined) {
+    var amountText =
+      typeof rawAmount === "string" ? rawAmount.trim() : rawAmount;
+    if (amountText === "" || amountText === null || amountText === undefined) {
       errors.push("Amount is required.");
-    } else if (typeof amount === "number") {
+    } else {
+      var amount = parseAmount(amountText);
       if (!isFinite(amount)) {
         errors.push("Amount must be a valid number.");
       } else if (amount <= 0) {
         errors.push("Amount must be greater than zero.");
       }
-    } else if (typeof amount === "string" && /^-?\d+(\.\d+)?$/.test(amount)) {
-      if (Number(amount) <= 0) {
-        errors.push("Amount must be greater than zero.");
-      }
-    } else {
-      errors.push("Amount must be a valid number.");
     }
 
     var categoryId = candidate.categoryId;
@@ -363,18 +437,13 @@
 
     if (raw === "" || raw === null || raw === undefined) {
       errors.push("Budget amount is required.");
-    } else if (typeof raw === "number") {
-      if (!isFinite(raw)) {
-        errors.push("Budget must be a valid number.");
-      } else if (raw <= 0) {
-        errors.push("Budget must be greater than zero.");
-      }
-    } else if (typeof raw === "string" && /^-?\d+(\.\d+)?$/.test(raw)) {
-      if (Number(raw) <= 0) {
-        errors.push("Budget must be greater than zero.");
-      }
     } else {
-      errors.push("Budget must be a valid number.");
+      var amount = parseAmount(raw);
+      if (!isFinite(amount)) {
+        errors.push("Budget must be a valid number.");
+      } else if (amount <= 0) {
+        errors.push("Budget must be greater than zero.");
+      }
     }
 
     return { ok: errors.length === 0, errors: errors };
@@ -783,7 +852,7 @@
       errorEl.hidden = true;
     }
 
-    var saved = Store.setBudget(Number(raw));
+    var saved = Store.setBudget(parseAmount(raw));
     if (!saved) {
       // Defensive: validateBudget passed but setBudget refused.
       if (errorEl) {
@@ -804,6 +873,8 @@
     if (form) {
       form.addEventListener("submit", handleBudgetSubmit);
     }
+    // Match the expense form: group digits while typing.
+    attachAmountFormatter($("budget-amount"));
 
     var editBtn = $("edit-budget");
     if (editBtn) {
@@ -946,7 +1017,7 @@
     clearFormErrors();
     Store.addTransaction({
       name: candidate.name,
-      amount: Number(String(candidate.amount).trim()),
+      amount: parseAmount(candidate.amount),
       categoryId: candidate.categoryId
     });
 
@@ -977,6 +1048,8 @@
         }
       }
     );
+    // Show thousand separators while typing (10.000, not 10000).
+    attachAmountFormatter($("expense-amount"));
   }
 
   /* ============================================================
@@ -1776,6 +1849,8 @@
   global.EBV.shiftMonth = shiftMonth;
   global.EBV.currentMonth = currentMonth;
   global.EBV.formatIDR = formatIDR;
+  global.EBV.parseAmount = parseAmount;
+  global.EBV.formatAmountInput = formatAmountInput;
   global.EBV.validateTransaction = validateTransaction;
   global.EBV.validateBudget = validateBudget;
   global.EBV.validateCategoryName = validateCategoryName;
