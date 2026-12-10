@@ -1,0 +1,351 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold project structure and HTML skeleton": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821218627
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821227919
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821427924
+      }
+    ],
+    "2.1 Implement `AppState` and `Store` (load/persist with key `ebv.state.v1`, addTransaction, deleteTransaction, setBudget, addCategory, deleteCategory, setTheme)": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821220486
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821432478
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821918485
+      }
+    ],
+    "3.1 Implement validation functions (`validateTransaction`, `validateBudget`, `validateCategoryName`, `isCategoryUsed`)": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821220672
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821432826
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821919024
+      }
+    ],
+    "3.2 Implement computation functions (`computeBalance`, `groupByCategory`, `monthlySummary`, `formatIDR`)": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821220772
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821433054
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821919277
+      }
+    ],
+    "4.1 First-use budget modal and budget edit control": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821220868
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821923888
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822017772
+      }
+    ],
+    "5.1 Form handling with validation and reset behavior": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821220957
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822022188
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822144753
+      }
+    ],
+    "6.1 Render scrollable list, newest first, with delete": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221039
+      },
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822148765
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822302716
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822542327
+      }
+    ],
+    "7.1 Render balance, spent, remaining; auto-update on add/delete; over-budget styling": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221128
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822546512
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822887944
+      }
+    ],
+    "8.1 Create Chart.js pie instance and update logic": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221213
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822895562
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823047382
+      }
+    ],
+    "9.1 Add/delete custom categories with validation": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221335
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823052617
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823257811
+      }
+    ],
+    "10.1 Month navigation and per-category totals": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221432
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823262290
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823415416
+      }
+    ],
+    "11.1 Theme toggle with CSS custom properties and persistence": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221529
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823419615
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823657276
+      }
+    ],
+    "12.1 Complete `css/style.css` with mobile-first layout": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221621
+      }
+    ],
+    "13. Checkpoint - Cross-browser and persistence verification": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221746
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796866946806
+      },
+      {
+        "executionId": "21fc5567-d073-40fb-acc7-76b04c4ea920",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796868930394
+      },
+      {
+        "executionId": "21fc5567-d073-40fb-acc7-76b04c4ea920",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796869051552
+      }
+    ],
+    "14.1 Configure static deployment and verify published URL": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221850
+      },
+      {
+        "executionId": "af13dd51-6d04-43ee-afdd-59b463aa54a4",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796869334403
+      }
+    ],
+    "15. Final checkpoint - Full manual checklist on published URL": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821221946
+      }
+    ],
+    "2. Implement state store and persistence": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821918822
+      }
+    ],
+    "3. Implement pure logic functions": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796821919432
+      }
+    ],
+    "4. Implement budget onboarding and editing": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822018097
+      }
+    ],
+    "5. Implement expense input form": [
+      {
+        "executionId": "5f774bfa-528c-45de-9af3-55762571873a",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822145006
+      }
+    ],
+    "6. Implement transaction list": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822542504
+      }
+    ],
+    "7. Implement balance summary": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796822888201
+      }
+    ],
+    "8. Implement pie chart": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823047560
+      }
+    ],
+    "9. Implement custom category management": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823258061
+      }
+    ],
+    "10. Implement monthly summary view": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823415621
+      }
+    ],
+    "11. Implement dark/light theme": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823657451
+      }
+    ],
+    "12.1 Complete `css/style.css` with neo-brutalism styling and mobile-first layout": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796823664727
+      },
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796866942828
+      }
+    ],
+    "12. Responsive styling and polish": [
+      {
+        "executionId": "1b0ec053-01c1-4de9-bbef-1a93c0e36350",
+        "chatSessionId": "sess_d7875878-d250-4791-ab57-d1d1cb8a3e39",
+        "timestamp": 1796866943053
+      }
+    ]
+  }
+}
